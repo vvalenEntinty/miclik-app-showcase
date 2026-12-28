@@ -9,17 +9,17 @@ import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { Colors } from '../constants/colors';
 import { useTutorialStore } from '../store/tutorialStore';
 
-// ─── DIMENSIONES ─────────────────────────────────────────
+// DIMENSIONES
 
 const { width: W, height: H } = Dimensions.get('window');
 const TAB_H = 49; // altura estándar de la tab bar sin safe area
 
 // Padding alrededor del área resaltada (crea espacio visual entre el
 // componente y el borde del spotlight)
-const TAB_PAD    = 4;   // tabs — sólo leve, el borde cabe justo
-const TARGET_PAD = 14;  // cards y filas — más holgado para compensar offsets de layout
+const TAB_PAD    = 4;   // tabs: sólo leve, el borde cabe justo
+const TARGET_PAD = 14;  // cards y filas: más holgado para compensar offsets de layout
 
-// ─── PASOS DEL TUTORIAL ──────────────────────────────────
+// PASOS DEL TUTORIAL
 
 type Spotlight =
   | { tipo: 'fullscreen' }
@@ -93,7 +93,7 @@ const PASOS: Paso[] = [
   },
 ];
 
-// ─── COMPONENTE ───────────────────────────────────────────
+// COMPONENTE─
 
 export default function TutorialOverlay() {
   const { activo, paso, total, siguiente, saltar, targets } = useTutorialStore();
@@ -125,7 +125,7 @@ export default function TutorialOverlay() {
   const stepData = PASOS[paso];
   if (!stepData) return null;
 
-  // ── Calcular bounds del spotlight (con padding) ────────
+  // Calcular bounds del spotlight (con padding)
 
   let spotX = 0, spotY = 0, spotW = W, spotH = H;
   let spotRadius = 14;
@@ -156,7 +156,7 @@ export default function TutorialOverlay() {
     }
   }
 
-  // ── Calcular posición del tooltip ──────────────────────
+  // Calcular posición del tooltip
 
   const TOOLTIP_H = 170;
   const TOOLTIP_MARGIN = 14;
@@ -176,12 +176,12 @@ export default function TutorialOverlay() {
     sp.tipo === 'fullscreen' ||
     (sp.tipo === 'target' && !targets[sp.targetId]);
 
-  // ── Render ────────────────────────────────────────────
+  // Render
 
   return (
     <Modal transparent visible animationType="fade">
 
-      {/* ─── Overlay en 4 piezas con recorte ─── */}
+      {/* Overlay en 4 piezas con recorte */}
       {!esFullscreen ? (
         <>
           {/* Arriba del spotlight */}
@@ -190,7 +190,7 @@ export default function TutorialOverlay() {
           {/* Fila del spotlight */}
           <View style={{ flexDirection: 'row', height: spotH }}>
             <View style={[s.overlay, { width: spotX }]} />
-            {/* Hueco transparente — muestra la UI real */}
+            {/* Hueco transparente: muestra la UI real */}
             <View style={{ width: spotW }} />
             <View style={[s.overlay, { flex: 1 }]} />
           </View>
@@ -198,7 +198,7 @@ export default function TutorialOverlay() {
           {/* Debajo del spotlight */}
           <View style={[s.overlay, { flex: 1 }]} />
 
-          {/* ── Borde verde resaltado ── */}
+          {/* Borde verde resaltado */}
           <View
             pointerEvents="none"
             style={[s.spotlightBorder, {
@@ -214,7 +214,7 @@ export default function TutorialOverlay() {
         <View style={[s.overlay, StyleSheet.absoluteFillObject]} />
       )}
 
-      {/* ─── Tooltip ─────────────────────────────────── */}
+      {/* Tooltip */}
       <View style={[s.tooltip, { top: tooltipY }]}>
 
         {/* Progreso */}
@@ -251,7 +251,7 @@ export default function TutorialOverlay() {
   );
 }
 
-// ─── STYLES ───────────────────────────────────────────────
+// STYLES─
 
 const s = StyleSheet.create({
   overlay: {
